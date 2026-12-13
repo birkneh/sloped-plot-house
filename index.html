@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Sloped-plot five-storey house</title>
-<meta name="claude:search" content="Concept design for a five-storey house on a 10 by 20 metre sloping plot: an owner's duplex on floors 1 and 2, rental flats on floors 3 to 5, and an optional underground floor dug into the slope. Rotate an interactive 3D model, switch between three rental layouts and slope strategies, explode the floors and read each floor plan, compare rent with your own figures, and see the long section. Architectural massing model with floor plans and section.">
+<meta name="claude:search" content="Concept design for a five-storey house on a 10 by 20 metre sloping plot with a 150 to 180 square metre footprint: an owner's duplex on floors 1 and 2, rental flats on floors 3 to 5, a central light well, and an underground garage floor dug into the slope. Rotate an interactive 3D model, switch footprint size, rental layout and slope strategy, explode the floors and read each floor plan, compare rent with your own figures, and see the long section.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -43,21 +43,20 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-of
 .floors{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 12px}
 .floors button{border:1px solid var(--line);border-radius:10px;min-width:48px;padding:0 10px}
 .scroll{overflow-x:auto}
-#plan{display:block;width:100%;min-width:330px;height:auto}
+#plan{display:block;width:100%;min-width:330px;height:auto;max-height:760px}
 .pn{font:600 13px Inter,sans-serif;fill:var(--ink);text-anchor:middle}
 .pa{font:400 12px Inter,sans-serif;fill:var(--mut);text-anchor:middle}
 .pe{font:500 13px Inter,sans-serif;fill:var(--mut);text-anchor:middle}
 .rm{stroke:var(--ink);stroke-opacity:.5;stroke-width:1}
 .po{fill:none;stroke:var(--ink);stroke-width:2.5}
 .pw{stroke:var(--ink);stroke-width:7}
-.pp{fill:var(--pan);stroke:var(--line)}
 .ar{fill:var(--acc)}
 .ul{list-style:none;padding:0;margin:10px 0 0;display:grid;gap:6px}
 .ul li{display:flex;gap:10px;align-items:baseline;justify-content:space-between;border-top:1px solid var(--line);padding-top:6px}
 .ul i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:8px;flex:none;transform:translateY(1px)}
 .ul b{font-weight:600}
 .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px;margin-top:20px}
-.card{text-align:left;display:block;width:100%;padding:20px;border:2px solid var(--line);border-radius:14px;background:var(--bg);font-weight:400;line-height:1.5;min-height:0}
+.card{text-align:left;display:block;width:100%;padding:20px;border:2px solid var(--line);border-radius:14px;background:var(--bg);font-weight:400;line-height:1.5}
 .card[aria-pressed=true]{background:var(--bg);color:var(--ink);border-color:var(--ink)}
 .card h3{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
 .tag{font:600 13px Inter,sans-serif;background:var(--acc);color:#fff;border-radius:20px;padding:2px 10px;white-space:nowrap}
@@ -114,20 +113,17 @@ footer{border-top:3px solid var(--ink)}
 <header class="band">
 <div class="in">
 <h1>A five-storey house on a sloping 10 × 20 m plot</h1>
-<p class="lede">Concept design: the owner lives in a two-floor home on floors 1 and 2, three floors of flats above earn rent, and an underground floor dug into the 2 m slope takes the cars, water tanks and services. Pick a rental layout, switch the slope strategy, and rotate the model.</p>
-<div class="kf">
-<div><b>121.5 m²</b><span>footprint, 9 × 13.5 m (61% of the plot)</span></div>
-<div><b>206 m²</b><span>owner's home: 4 bedrooms over two floors</span></div>
-<div><b>308 m²</b><span>to rent on floors 3 to 5, in every option</span></div>
-<div><b>+122 m²</b><span>underground floor: 2-car garage, stores, cistern</span></div>
-<div><b>19.3 m</b><span>to the roof edge at the street (17.6 m without basement)</span></div>
-</div>
+<p class="lede">Concept design for a built footprint of 150 to 180 m². The owner lives in a two-floor home on floors 1 and 2, three floors of flats above earn rent, and an underground floor dug into the 2 m slope takes the cars, water tanks and services. A light well in the middle brings daylight into the deep plan.</p>
+<div class="kf" id="kf"></div>
 </div>
 </header>
 
 <section class="band stage" id="model">
 <div class="in">
 <div class="bar">
+<div class="seg" role="group" aria-label="Footprint">
+<button id="k-10" data-k="1">150 m²</button><button id="k-11" data-k="1.1">165 m²</button><button id="k-12" data-k="1.2">180 m²</button>
+</div>
 <div class="seg" role="group" aria-label="Rental layout">
 <button id="o-a" data-o="a">Option A</button><button id="o-b" data-o="b">Option B</button><button id="o-c" data-o="c">Option C</button>
 </div>
@@ -155,31 +151,8 @@ footer{border-top:3px solid var(--ink)}
 <section class="band" id="options">
 <div class="in">
 <h2>Three ways to lay out the rental floors</h2>
-<p>All three put about 308 m² up for rent. They differ in how many tenants share it, and how many kitchens and bathrooms you pay to fit out. The owner's home and the shared stair are the same in all of them.</p>
-<div class="cards">
-<button class="card" data-o="a" id="c-a">
-<h3>A · Six one-bed flats</h3>
-<div class="chips"><span style="background:#3d6fd8">3 × 1 bed, 46 m²</span><span style="background:#2a9d8f">3 × 1 bed + study, 57 m²</span></div>
-<div class="stats"><div><b>6</b><span>flats</span></div><div><b>6</b><span>kitchens</span></div><div><b>6</b><span>bathrooms</span></div></div>
-<p class="pc"><b>For:</b> usually the most rent per m², and easy to let to singles and couples.</p>
-<p class="pc"><b>Against:</b> the highest fit-out cost, more turnover, more meters to manage.</p>
-</button>
-<button class="card" data-o="b" id="c-b">
-<h3>B · Three family flats</h3>
-<div class="chips"><span style="background:#2a9d8f">3 × 3 bed, 103 m²</span></div>
-<div class="stats"><div><b>3</b><span>flats</span></div><div><b>3</b><span>kitchens</span></div><div><b>6</b><span>bathrooms</span></div></div>
-<p class="pc"><b>For:</b> fewest tenants and least management; families tend to stay for years.</p>
-<p class="pc"><b>Against:</b> one empty flat loses a third of the income; usually less rent per m².</p>
-</button>
-<button class="card" data-o="c" id="c-c">
-<h3>C · Mixed, with a penthouse <span class="tag">My pick</span></h3>
-<div class="chips"><span style="background:#e0a82e">2 × studio, 36 m²</span><span style="background:#8a6bd1">2 × 2 bed, 67 m²</span><span style="background:#c2477a">penthouse, 103 m² + terrace</span></div>
-<div class="stats"><div><b>5</b><span>flats</span></div><div><b>5</b><span>kitchens</span></div><div><b>6</b><span>bathrooms</span></div></div>
-<p class="pc"><b>For:</b> three kinds of tenant spread the risk, and the roof terrace earns the penthouse a premium.</p>
-<p class="pc"><b>Against:</b> the roof terrace is no longer shared with the other tenants.</p>
-</button>
-</div>
-
+<p id="optp"></p>
+<div class="cards" id="cards"></div>
 <div class="rent">
 <div>
 <h3>Your local rents, per month</h3>
@@ -189,7 +162,7 @@ footer{border-top:3px solid var(--ink)}
 <div>
 <h3>Monthly rent from floors 3 to 5</h3>
 <div id="bars"></div>
-<p class="small">Before vacancy, maintenance and tax. Smaller flats usually earn more per m² but cost more to fit out and manage.</p>
+<p class="small">Before vacancy, maintenance and tax. More, smaller flats usually earn more per m² but cost more to fit out and manage.</p>
 </div>
 </div>
 </div>
@@ -198,7 +171,7 @@ footer{border-top:3px solid var(--ink)}
 <section class="band stage" id="slope">
 <div class="in">
 <h2>Dig the underground floor in where the plot is highest</h2>
-<p>The plot rises 2 m from the street to the back. If the front setback is levelled to the street, a full floor fits under the house with only about 0.5 m of digging at the front and 1.7 m at the back. Cars drive straight in with no ramp, and tenants enter at street level beside the lift.</p>
+<p>The plot rises 2 m from the street to the back. Level the strip in front of the house down to the street, and a full floor fits under it with only a little digging at the front and about 1.7 m at the back. At 150 to 180 m² there is no room left to park in front, so this garage is where the cars go. Tenants also enter here at street level, beside the lift.</p>
 <div class="slope">
 <div class="panel">
 <div class="scroll"><svg id="sec" viewBox="-10 0 800 612" role="img" aria-label="Long section through the house and slope"></svg></div>
@@ -207,17 +180,17 @@ footer{border-top:3px solid var(--ink)}
 <div class="strat">
 <button class="sr" data-b="1" id="s-1">
 <h3>Underground floor at street level <span class="tag">My pick</span></h3>
-<p>Garage for two cars, the tenants' street entrance, water cistern, pumps, meters and storage, all below the house. It needs waterproofed retaining walls, a drain behind them and a sump pump.</p>
+<p>Garage for two or three cars, the tenants' street entrance, water cistern, pumps, meters and storage, all below the house. It needs waterproofed retaining walls, a drain behind them and a sump pump.</p>
 <div class="mb"><span>Digging</span><i style="width:100%"></i><span>Building cost</span><i style="width:100%"></i><span>Space gained</span><i style="width:100%"></i></div>
 </button>
 <button class="sr" data-b="0" id="s-0">
 <h3>Split-level ground floor, no basement</h3>
-<p>The front half of floor 1 sits 0.65 m above the street, the back half 0.9 m higher, linked by five steps. Least digging, and the living room gets a 3.6 m ceiling. Cars park in the open front setback.</p>
+<p>The front half of floor 1 sits 0.65 m above the street, the back half 0.9 m higher, linked by five steps. Least digging, and the living room gets a 3.6 m ceiling. But at this footprint there is nowhere on the plot to park.</p>
 <div class="mb"><span>Digging</span><i style="width:33%"></i><span>Building cost</span><i style="width:66%"></i><span>Space gained</span><i style="width:33%"></i></div>
 </button>
 <div class="sr">
 <h3>One flat platform</h3>
-<p>Cut the back, fill the front and set the whole ground floor at about +1.1 m. The simplest frame and slab, but more soil moved, a retaining wall at the back and steps up from the street. Not modelled here.</p>
+<p>Cut the back, fill the front and set the whole ground floor at about +1.1 m. The simplest frame and slab, but more soil moved, a retaining wall at the back, steps up from the street and still no parking. Not modelled here.</p>
 <div class="mb"><span>Digging</span><i style="width:66%"></i><span>Building cost</span><i style="width:33%"></i><span>Space gained</span><i style="width:33%"></i></div>
 </div>
 <p class="small">Bars are a rough, relative guide, not costed.</p>
@@ -232,9 +205,10 @@ footer{border-top:3px solid var(--ink)}
 <h2>What this design assumes</h2>
 <ul class="dot">
 <li>The street is on the lower side and the slope runs front to back. If the street is on the upper side, flip it: enter at the top, and the underground floor opens to the rear garden instead.</li>
-<li>Setbacks of 5 m at the front (driveway and two more parking spaces), 1.5 m at the back and 1 m on one side. The other side is built to the boundary as a party wall, so it has no windows.</li>
-<li>Floor-to-floor height of 3.0 m. Balconies project 1.3 m over the front setback.</li>
-<li>Five storeys above ground are allowed. Some cities count an underground floor with an open front as a storey; check before you rely on it.</li>
+<li>The house fills the full 10 m width, built to both side boundaries as party walls with no windows. The light well in the middle lights the kitchens, bathrooms and study, so no room depends on a side window.</li>
+<li>A 1.5 m rear setback for windows and a small garden. The front setback shrinks as the footprint grows: 3.5 m at 150 m², 2 m at 165 m² and 0.5 m at 180 m². At 180 m² the front balconies have no room to project, so they are left off.</li>
+<li>180 m² covers 90% of the plot, more than many cities allow for a house. 150 m² (75%) is the safer starting point to check with the planning office.</li>
+<li>Floor-to-floor height of 3.0 m. Some cities count an underground floor with an open front as a storey; check before you rely on it.</li>
 <li>The shared stair and lift pass the owner's floors behind a locked fire door. Leave a blocked-up opening on each owner landing so the duplex can become two flats later.</li>
 </ul>
 </div>
@@ -242,8 +216,8 @@ footer{border-top:3px solid var(--ink)}
 <h2>Before an architect draws it up</h2>
 <ol>
 <li>Get a topographic survey and a soil test. They decide the footing depth, the retaining walls and whether the basement is affordable.</li>
-<li>Check the local rules: coverage, floor area ratio, height, setbacks, parking per flat, balcony projections.</li>
-<li>Have a structural engineer design a reinforced concrete frame, with the basement walls built as retaining walls.</li>
+<li>Check the local rules: coverage, floor area ratio, height, setbacks, parking per flat, balcony projections, and the minimum size of a light well.</li>
+<li>Have a structural engineer design a reinforced concrete frame, with the basement walls built as retaining walls and the party walls fire-rated.</li>
 <li>Give every flat its own water and electricity meter. Put a ground cistern in the basement and tanks on the roof if supply is unreliable.</li>
 <li>Make the shared stair fire-rated, and insulate the floors above the owner's home against sound.</li>
 <li>Build the lift shaft now, even if you fit the lift later.</li>
@@ -261,139 +235,160 @@ footer{border-top:3px solid var(--ink)}
 <script>
 {
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
-const W=9,D=13.5,FR=5,SPLIT=6.6;
+const W=10,BD=15;
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const T={own:['Owner home','#d9734e'],core:['Shared stair + lift','#9aa1a6'],svc:['Parking + services','#7f8c96'],roof:['Roof','#c9b48f'],b1:['1 bed','#3d6fd8'],b1s:['1 bed + study','#2a9d8f'],st:['Studio','#e0a82e'],b2:['2 bed','#8a6bd1'],b3:['3 bed','#2a9d8f'],ph:['3 bed penthouse','#c2477a']};
+const T={own:['Owner home','#d9734e'],core:['Shared stair + lift','#9aa1a6'],svc:['Parking + services','#7f8c96'],lw:['Light well','#8fbfd8'],roof:['Roof','#c9b48f'],b1:['1 bed','#3d6fd8'],b2:['2 bed','#8a6bd1'],b3:['3 bed','#2a9d8f'],ph:['3 bed penthouse','#c2477a']};
 const U=(u,id,a)=>a.map(([n,x0,z0,x1,z1])=>({n,x0,z0,x1,z1,u,id}));
 const core=n=>U('core','core',[[n,0,0,2.6,4.6],['Landing',0,4.6,2.6,5.4],['Lift',0,5.4,1.8,7.2],['',1.8,5.4,2.6,7.2]]);
-const BS=[...core('Tenant entry + stair'),...U('svc','svc',[['Garage, 2 cars',2.6,0,9,7.2],['Tenant stores',0,7.2,2.6,10],['Cistern + pumps',5,7.2,9,10],['Plant + meters',0,10,4.6,13.5]]),...U('own','own',[['Private stair',2.6,7.2,5,10],['Owner store / gym',4.6,10,9,13.5]])];
-const F1=b=>[...core(b?'Shared stair':'Tenant entry + stair'),...U('own','own',[['Living room',2.6,0,9,6],[b?'Hall':'Steps up 0.9 m',2.6,6,9,7.2],['WC + laundry',0,7.2,2.6,10],['Private stair',2.6,7.2,5,10],['Kitchen',5,7.2,9,10],['Guest room / study',0,10,4.6,13.5],['Dining',4.6,10,9,13.5]])];
-const F2=[...core('Shared stair'),...U('own','own',[['Ensuite',2.6,0,4.4,4.2],['Main bedroom',4.4,0,9,4.2],['Family lounge',2.6,4.2,9,7.2],['Bathroom',0,7.2,2.6,10],['Private stair',2.6,7.2,5,10],['Study nook',5,7.2,9,10],['Bedroom 2',0,10,4.5,13.5],['Bedroom 3',4.5,10,9,13.5]])];
-const LA=f=>[...core('Shared stair'),...U('b1',f+'A',[['Living + kitchen',2.6,0,9,3.8],['Bath',2.6,3.8,5.4,5.4],['Entry + store',2.6,5.4,5.4,7.2],['Bedroom',5.4,3.8,9,7.2]]),...U('b1s',f+'B',[['Kitchen + entry',0,7.2,4.6,9.6],['Bath',4.6,7.2,6.8,9.6],['Study',6.8,7.2,9,9.6],['Bedroom',0,9.6,3.4,13.5],['Living + dining',3.4,9.6,9,13.5]])];
-const LB=(f,u)=>[...core('Shared stair'),...U(u||'b3',f+'A',[['Living + dining',2.6,0,9,4.4],['Entry hall',2.6,4.4,5.6,7.2],['Kitchen',5.6,4.4,9,7.2],['Ensuite',0,7.2,2.2,9.4],['Hall',2.2,7.2,5,9.4],['Bath',5,7.2,7,9.4],['Laundry',7,7.2,9,9.4],['Main bedroom',0,9.4,3.6,13.5],['Bedroom 2',3.6,9.4,6.4,13.5],['Bedroom 3',6.4,9.4,9,13.5]])];
-const LC=f=>[...core('Shared stair'),...U('st',f+'A',[['Studio room',2.6,0,9,3.8],['Entry + kitchenette',2.6,3.8,6.6,5.6],['Bath',6.6,3.8,9,5.6]]),...U('b2',f+'B',[['Entry + kitchen',2.6,5.6,9,7.2],['Bath',0,7.2,2.6,9.8],['Hall',2.6,7.2,4.6,9.8],['Bedroom 2',4.6,7.2,9,9.8],['Bedroom 1',0,9.8,3.6,13.5],['Living + dining',3.6,9.8,9,13.5]])];
-const RF=p=>[...U('core','core',[['Stair head + lift',0,0,2.6,7.2]]),...U('roof','roof',[[p?'Penthouse terrace':'Shared roof terrace',2.6,0,9,9],['Water tanks',0,7.2,2.6,10.2],['Drying area',0,10.2,2.6,13.5],['Solar panels',2.6,9,9,13.5]])];
+const LW=n=>U('lw','lw',[[n||'Light well',7.4,7.2,10,10.4]]);
+const BS=[...core('Tenant entry + stair'),...U('svc','svc',[['Garage, 2–3 cars',2.6,0,10,7.2],['Tenant stores',0,7.2,2.6,10.4],['Cistern + pumps',5,7.2,10,10.4],['Plant + meters',0,10.4,4.6,15]]),...U('own','own',[['Private stair',2.6,7.2,5,10.4],['Owner store / gym',4.6,10.4,10,15]])];
+const F1=b=>[...core(b?'Shared stair':'Tenant entry + stair'),...LW('Courtyard'),...U('own','own',[['Living room',2.6,0,10,6],[b?'Hall':'Steps up 0.9 m',2.6,6,10,7.2],['WC + laundry',0,7.2,2.6,10.4],['Private stair',2.6,7.2,5,10.4],['Kitchen',5,7.2,7.4,10.4],['Guest room / study',0,10.4,4.6,15],['Dining',4.6,10.4,10,15]])];
+const F2=[...core('Shared stair'),...LW(),...U('own','own',[['Ensuite',2.6,0,4.6,4.2],['Main bedroom',4.6,0,10,4.2],['Family lounge',2.6,4.2,10,7.2],['Bathroom',0,7.2,2.6,10.4],['Private stair',2.6,7.2,5,10.4],['Study',5,7.2,7.4,10.4],['Bedroom 2',0,10.4,3.4,15],['Bedroom 3',3.4,10.4,6.7,15],['Bedroom 4',6.7,10.4,10,15]])];
+const LA=f=>[...core('Shared stair'),...LW(),...U('b1',f+'A',[['Living + kitchen',2.6,0,10,4],['Bath',2.6,4,5.2,5.6],['Entry + store',2.6,5.6,5.2,7.2],['Bedroom',5.2,4,10,7.2]]),...U('b2',f+'B',[['Hall',0,7.2,2.6,10.4],['Bath',2.6,7.2,5,10.4],['Utility',5,7.2,7.4,10.4],['Living + kitchen',0,10.4,5,15],['Bedroom 1',5,10.4,7.5,15],['Bedroom 2',7.5,10.4,10,15]])];
+const LB=(f,u)=>[...core('Shared stair'),...LW(),...U(u||'b3',f+'A',[['Living + dining',2.6,0,10,4.4],['Entry hall',2.6,4.4,5.6,7.2],['Kitchen',5.6,4.4,10,7.2],['Ensuite',0,7.2,2.4,10.4],['Hall',2.4,7.2,5,10.4],['Bath',5,7.2,7.4,10.4],['Main bedroom',0,10.4,3.6,15],['Bedroom 2',3.6,10.4,6.8,15],['Bedroom 3',6.8,10.4,10,15]])];
+const RF=p=>[...U('core','core',[['Stair head + lift',0,0,2.6,7.2]]),...LW('Light well, open'),...U('roof','roof',[[p?'Penthouse terrace':'Shared roof terrace',2.6,0,10,7.2],['Water tanks',0,7.2,2.6,10.4],['Drying area',2.6,7.2,7.4,10.4],['Solar panels',0,10.4,10,15]])];
 const OPT={
- a:{n:'A · Six one-bed flats',f:{3:LA(3),4:LA(4),5:LA(5)},r:RF(0),d:'Two flats: a 1 bed on the street side with a balcony, and a 1 bed + study on the garden side. Both open off the stair landing.'},
- b:{n:'B · Three family flats',f:{3:LB(3),4:LB(4),5:LB(5)},r:RF(0),d:'One 3 bed flat fills the floor: living room and balcony on the street side, bedrooms and two bathrooms on the garden side.'},
- c:{n:'C · Mixed, with a penthouse',f:{3:LC(3),4:LC(4),5:LB(5,'ph')},r:RF(1),d:'A studio on the street side with a balcony, and a 2 bed that wraps round to the garden side.',d5:'The penthouse: a 3 bed flat that also has the whole roof terrace to itself.'}
+ a:{n:'A · Six flats, two per floor',f:{3:LA(3),4:LA(4),5:LA(5)},r:RF(0)},
+ b:{n:'B · Three family flats',f:{3:LB(3),4:LB(4),5:LB(5)},r:RF(0)},
+ c:{n:'C · Mixed, with a penthouse',f:{3:LA(3),4:LA(4),5:LB(5,'ph')},r:RF(1)}
 };
-const st={o:'c',f:3,mode:'ext',b:true};
-try{const s=JSON.parse(localStorage.getItem('house-view')||'{}');if(OPT[s.o])st.o=s.o;if(typeof s.b==='boolean')st.b=s.b}catch(e){}
-const save=()=>{try{localStorage.setItem('house-view',JSON.stringify({o:st.o,b:st.b}))}catch(e){}};
+const st={o:'c',f:3,mode:'ext',b:true,k:1};
+try{const s=JSON.parse(localStorage.getItem('house-view2')||'{}');if(OPT[s.o])st.o=s.o;if(typeof s.b==='boolean')st.b=s.b;if([1,1.1,1.2].includes(s.k))st.k=s.k}catch(e){}
+const save=()=>{try{localStorage.setItem('house-view2',JSON.stringify({o:st.o,b:st.b,k:st.k}))}catch(e){}};
+let D,FR,Zm,Zr,SPLIT,BAL;
+function dims(){const K=st.k;D=BD*K;FR=18.5-D;Zm=7.2*K;Zr=10.4*K;SPLIT=6.6*K;BAL=FR-.3>=.6?Math.min(1.3,FR-.3):0}
+dims();
 const ar=r=>(r.x1-r.x0)*(r.z1-r.z0);
+const sc1=rs=>rs.map(r=>Object.assign({},r,{z0:r.z0*st.k,z1:r.z1*st.k}));
 const floors=()=>st.b?[0,1,2,3,4,5,6]:[1,2,3,4,5,6];
 const FN=f=>f===0?'Underground floor':f===6?'Roof':'Floor '+f;
-const roomsOf=f=>{const o=OPT[st.o];return f===0?BS:f===1?F1(st.b):f===2?F2:f===6?o.r:o.f[f]};
+const roomsOf=f=>{const o=OPT[st.o];return sc1(f===0?BS:f===1?F1(st.b):f===2?F2:f===6?o.r:o.f[f])};
 const lv=(f,r)=>{const b=st.b;if(f===0)return .15;if(f===1){if(b)return 3.15;if(!r)return .65;if(r.n.startsWith('Steps'))return 1.1;return (r.z0+r.z1)/2>=SPLIT?1.55:.65}return [0,0,4.5,7.5,10.5,13.5,16.5][f]+(b?1.65:0)};
-function units(rs){const m=new Map();for(const r of rs){if(r.u==='core'||r.u==='roof'||r.u==='svc')continue;let k=m.get(r.id);if(!k){k={id:r.id,u:r.u,a:0,rs:[]};m.set(r.id,k)}k.a+=ar(r);k.rs.push(r)}return[...m.values()]}
-const ownA=[...F1(true),...F2].filter(r=>r.u==='own').reduce((s,r)=>s+ar(r),0);
+function units(rs){const m=new Map();for(const r of rs){if(!/^(b1|b2|b3|ph|own)$/.test(r.u))continue;let k=m.get(r.id);if(!k){k={id:r.id,u:r.u,a:0,rs:[]};m.set(r.id,k)}k.a+=ar(r);k.rs.push(r)}return[...m.values()]}
+const sumU=(rs,u)=>rs.filter(r=>r.u===u).reduce((s,r)=>s+ar(r),0);
+const ownA=()=>sumU(sc1([...F1(true),...F2]),'own');
+const rentA=()=>[3,4,5].reduce((s,f)=>s+units(sc1(OPT.a.f[f])).reduce((t,u)=>t+u.a,0),0);
 const fmt=n=>Math.round(n).toLocaleString();
 
-function desc(f){const o=OPT[st.o];
- if(f===0)return 'Level with the street at the front and dug in at the back, so cars drive straight in. Tenants enter here too, beside the lift. The owner goes up a private stair from the garage. Stores, the water cistern, pumps and meters fill the buried back half.';
- if(f===1)return st.b?'Living room on the street side, with a balcony over the garage door. Kitchen, dining and guest room at the back open onto a deck with steps down to the garden. The private stair goes down to the garage and up to floor 2.':'The owner\'s door faces the street; tenants have their own door straight into the shared stair. The living room sits at the lower front level under a 3.6 m ceiling, and five steps lead up to the kitchen, dining room and guest room, which open to the rear garden.';
- if(f===2)return 'Main bedroom with ensuite and the street balcony, a family lounge, and two bedrooms on the garden side. Together with floor 1 the owner has 4 bedrooms in about '+Math.round(ownA)+' m².';
- if(f===6)return 'The stair and lift reach the roof. Water tanks and solar panels sit at the back; the front is a terrace under a pergola, '+(st.o==='c'?'kept for the penthouse.':'shared by all tenants.');
- return f===5&&o.d5?o.d5:o.d}
+function kf(){const fp=W*D;
+ $('#kf').innerHTML=[[fmt(fp)+' m²',`footprint, 10 × ${D.toFixed(1)} m (${Math.round(fp/2)}% of the plot)`],[fmt(ownA())+' m²','owner\'s home: 5 bedrooms over two floors'],[fmt(rentA())+' m²','to rent on floors 3 to 5, in every option'],['+'+fmt(fp)+' m²','underground floor: garage, stores, cistern'],[(st.b?19.3:17.6).toFixed(1)+' m','to the roof edge at the street'+(st.b?' (17.6 m without basement)':'')]].map(([a,b])=>`<div><b>${a}</b><span>${b}</span></div>`).join('')}
 
-function fit(n,w){const max=Math.max(4,Math.floor((w-8)/7.2));if(n.length<=max)return[n];const ws=n.split(' ');const out=[''];for(const x of ws){const c=out[out.length-1];if((c+' '+x).trim().length>max&&c)out.push(x);else out[out.length-1]=(c+' '+x).trim()}return out}
+function desc(f){
+ if(f===0)return 'Level with the street at the front and dug in at the back, so cars drive straight in. Tenants enter here too, beside the lift. The owner goes up a private stair from the garage. Stores, the water cistern, pumps and meters fill the buried back half.';
+ if(f===1)return st.b?'Living room on the street side'+(BAL?', with a balcony over the garage door':'')+'. The kitchen looks onto a small courtyard at the foot of the light well, and the dining and guest rooms open onto a deck over the rear garden. The private stair goes down to the garage and up to floor 2.':'The owner\'s door faces the street; tenants have their own door straight into the shared stair. The living room sits at the lower front level under a 3.6 m ceiling, and five steps lead up to the kitchen, courtyard, dining and guest rooms at the back.';
+ if(f===2)return 'Main bedroom with ensuite'+(BAL?' and the street balcony':'')+', a family lounge, a study lit by the light well and three bedrooms on the garden side. With floor 1 the owner has 5 bedrooms in about '+fmt(ownA())+' m².';
+ if(f===6)return 'The stair and lift reach the roof. Water tanks, a drying area and solar panels sit at the back, with the light well open between them; the front is a terrace under a pergola, '+(st.o==='c'?'kept for the penthouse.':'shared by all tenants.');
+ const two='Two flats open off the stair landing: a 1 bed on the street side'+(BAL?' with a balcony':'')+', and a 2 bed on the garden side whose utility room looks onto the light well.';
+ const one=(f===5&&st.o==='c'?'The penthouse: a 3 bed flat that also has the whole roof terrace to itself. ':'One 3 bed flat fills the floor. ')+'Living room'+(BAL?' and balcony':'')+' on the street side, kitchen and bathroom lit by the light well, bedrooms on the garden side.';
+ return st.o==='a'||(st.o==='c'&&f<5)?two:one}
+
+function fit(n,w){const max=Math.max(4,Math.floor((w-8)/7.2));if(n.length<=max)return[n];const out=[''];for(const x of n.split(' ')){const c=out[out.length-1];if((c+' '+x).trim().length>max&&c)out.push(x);else out[out.length-1]=(c+' '+x).trim()}return out}
 function plan(){
- const f=st.f,rs=roomsOf(f),s=44,m=40,X=x=>m+x*s,Y=z=>m+(D-z)*s,w=10*s+2*m,h=D*s+2*m+40;
- let g=`<rect class="pp" x="${X(9)}" y="${Y(D)}" width="${s}" height="${D*s}"/><text class="pe" transform="translate(${X(9.5)+5} ${Y(D/2)}) rotate(-90)">1 m side passage</text><text class="pe" transform="translate(${X(0)-14} ${Y(D/2)}) rotate(-90)">Party wall</text>`;
+ const f=st.f,rs=roomsOf(f),s=40,m=40,X=x=>m+x*s,Y=z=>m+(D-z)*s,w=W*s+2*m,h=D*s+2*m+40;
+ let g=`<text class="pe" transform="translate(${X(0)-16} ${Y(D/2)}) rotate(-90)">Party wall</text><text class="pe" transform="translate(${X(W)+24} ${Y(D/2)}) rotate(-90)">Party wall</text>`;
  for(const r of rs){const x=X(r.x0),y=Y(r.z1),ww=(r.x1-r.x0)*s,hh=(r.z1-r.z0)*s;
-  g+=`<rect class="rm" x="${x}" y="${y}" width="${ww}" height="${hh}" fill="${T[r.u][1]}" fill-opacity="${r.u==='core'||r.u==='svc'?.32:.22}"/>`;
-  if(r.n&&ww>46&&hh>34){const ls=fit(r.n,ww);const cy=y+hh/2-(ls.length)*8+10;g+=ls.map((l,i)=>`<text class="pn" x="${x+ww/2}" y="${cy+i*16}">${l}</text>`).join('')+(hh>ls.length*16+18?`<text class="pa" x="${x+ww/2}" y="${cy+ls.length*16}">${ar(r).toFixed(1)} m²</text>`:'')}}
- g+=`<rect class="po" x="${X(0)}" y="${Y(D)}" width="${W*s}" height="${D*s}"/><line class="pw" x1="${X(0)}" y1="${Y(D)}" x2="${X(0)}" y2="${Y(0)}"/>`;
- const low=st.b?0:1;
- if(f===low){g+=`<path class="ar" d="M${X(1.3)-8} ${Y(0)+22}L${X(1.3)} ${Y(0)+6}L${X(1.3)+8} ${Y(0)+22}Z"/><text class="pe" x="${X(1.3)}" y="${Y(0)+38}">Tenants</text>`}
- if(f===(st.b?0:1)){const xo=st.b?5.8:3.8;g+=`<path class="ar" d="M${X(xo)-8} ${Y(0)+22}L${X(xo)} ${Y(0)+6}L${X(xo)+8} ${Y(0)+22}Z"/><text class="pe" x="${X(xo)}" y="${Y(0)+38}">${st.b?'Cars':'Owner'}</text>`}
- g+=`<text class="pe" x="${X(4.5)}" y="${Y(0)+(f===low?60:28)}">Street side · 9.0 m wide</text><text class="pe" x="${X(4.5)}" y="${Y(D)-14}">${f===6?'Rear':'Rear garden'} · 13.5 m deep</text>`;
+  g+=`<rect class="rm" x="${x}" y="${y}" width="${ww}" height="${hh}" fill="${T[r.u][1]}" fill-opacity="${r.u==='core'||r.u==='svc'||r.u==='lw'?.34:.22}"/>`;
+  if(r.n&&ww>46&&hh>34){const ls=fit(r.n,ww);const cy=y+hh/2-ls.length*8+10;g+=ls.map((l,i)=>`<text class="pn" x="${x+ww/2}" y="${cy+i*16}">${l}</text>`).join('')+(hh>ls.length*16+18&&r.u!=='lw'?`<text class="pa" x="${x+ww/2}" y="${cy+ls.length*16}">${ar(r).toFixed(1)} m²</text>`:'')}}
+ g+=`<rect class="po" x="${X(0)}" y="${Y(D)}" width="${W*s}" height="${D*s}"/><line class="pw" x1="${X(0)}" y1="${Y(D)}" x2="${X(0)}" y2="${Y(0)}"/><line class="pw" x1="${X(W)}" y1="${Y(D)}" x2="${X(W)}" y2="${Y(0)}"/>`;
+ const low=floors()[0],ar2=(x,t)=>`<path class="ar" d="M${X(x)-8} ${Y(0)+22}L${X(x)} ${Y(0)+6}L${X(x)+8} ${Y(0)+22}Z"/><text class="pe" x="${X(x)}" y="${Y(0)+38}">${t}</text>`;
+ if(f===low)g+=ar2(1.3,'Tenants')+ar2(st.b?6.3:3.8,st.b?'Cars':'Owner');
+ g+=`<text class="pe" x="${X(W/2)}" y="${Y(0)+(f===low?60:28)}">Street side · 10 m wide</text><text class="pe" x="${X(W/2)}" y="${Y(D)-14}">${f===6?'Rear':'Rear garden'} · ${D.toFixed(1)} m deep</text>`;
  const sv=$('#plan');sv.setAttribute('viewBox',`0 0 ${w} ${h+20}`);sv.setAttribute('aria-label',FN(f)+' plan');sv.innerHTML=g;
- $('#ph').textContent=FN(f)+(f===1||f===2?' · owner':f>=3&&f<=5?' · rental':'')+' · '+OPT[st.o].n.split(' · ')[0].replace(/^/,'Option ');
+ $('#ph').textContent=FN(f)+(f===1||f===2?' · owner':f>=3&&f<=5?' · rental':'')+' · Option '+st.o.toUpperCase();
  $('#pd').textContent=desc(f);
  const row=(c,a,b)=>`<li><span><i style="background:${c}"></i><b>${a}</b></span><span class="mut">${b}</span></li>`;
  let li='';
- if(f===0)li=row(T.svc[1],'Garage, stores, cistern, meters','about 92 m²')+row(T.own[1],'Owner\'s stair and store / gym','about 22 m²');
- else if(f<3)li=row(T.own[1],'Owner home, floors 1 and 2','4 bed · '+Math.round(ownA)+' m²');
- else if(f===6)li=row(T.roof[1],st.o==='c'?'Terrace for the penthouse':'Terrace for all tenants','about 58 m²');
- else for(const u of units(rs))li+=row(T[u.u][1],'Flat '+u.id+' · '+T[u.u][0],Math.round(u.a)+' m²');
+ if(f===0)li=row(T.svc[1],'Garage, stores, cistern, meters','about '+fmt(sumU(rs,'svc'))+' m²')+row(T.own[1],'Owner\'s stair and store / gym','about '+fmt(sumU(rs,'own'))+' m²');
+ else if(f<3)li=row(T.own[1],'Owner home, floors 1 and 2','5 bed · '+fmt(ownA())+' m²');
+ else if(f===6)li=row(T.roof[1],st.o==='c'?'Terrace for the penthouse':'Terrace for all tenants','about '+fmt(rs.find(r=>/terrace/.test(r.n))?ar(rs.find(r=>/terrace/.test(r.n))):0)+' m²');
+ else for(const u of units(rs))li+=row(T[u.u][1],'Flat '+u.id+' · '+T[u.u][0],fmt(u.a)+' m²');
+ li+=f>0?row(T.lw[1],'Light well'+(f===1?' / courtyard':''),'about '+fmt(sumU(rs,'lw'))+' m²'):'';
  $('#ul').innerHTML=li}
 
 function floorBtns(){$('#floors').innerHTML=floors().slice().reverse().map(f=>`<button id="f-${f}" data-f="${f}" aria-pressed="${f===st.f}">${f===0?'Under':f===6?'Roof':f}</button>`).join('')}
 
 function sec(){
- const b=st.b,s=24,X=p=>140+(p+4)*s,Y=e=>560-e*s,P=a=>a.map(([p,e])=>X(p).toFixed(1)+','+Y(e).toFixed(1)).join(' ');
- const gl=b?[[-4,0],[5,0],[18.5,1.85],[20,2],[22,2]]:[[-4,0],[0,0],[20,2],[22,2]];
+ const b=st.b,s=24,X=p=>140+(p+4)*s,Y=e=>560-e*s,P=a=>a.map(([p,e])=>X(p).toFixed(1)+','+Y(e).toFixed(1)).join(' '),R=18.5;
+ const gl=b?[[-4,0],[FR,0],[R,1.85],[20,2],[22,2]]:[[-4,0],[0,0],[20,2],[22,2]];
  let g=`<polygon class="earth" points="${P([...gl,[22,-2.15],[-4,-2.15]])}"/>`;
  const rf=b?18.15:16.5,hd=rf+2.8,up=b?[6.15,9.15,12.15,15.15]:[4.5,7.5,10.5,13.5];
- const zone=(p0,p1,e0,e1,c,t,t2)=>{const cx=(X(p0)+X(p1))/2,cy=(Y(e0)+Y(e1))/2;return `<rect class="${c}" x="${X(p0)}" y="${Y(e1)}" width="${X(p1)-X(p0)}" height="${Y(e0)-Y(e1)}"/><text class="st" x="${cx}" y="${cy+(t2?-4:5)}">${t}</text>`+(t2?`<text class="ss" x="${cx}" y="${cy+13}">${t2}</text>`:'')};
- if(b){g+=zone(5,18.5,.15,3.15,'zs','')+`<text class="st" x="${X(13.6)}" y="${Y(2.35)}">Underground floor: garage, stores, water</text>`;g+=zone(5,18.5,3.15,6.15,'zo','Owner floor 1','living room over the garage')}
- else{g+=zone(5,11.6,.65,4.5,'zo','Living +0.65','3.6 m ceiling');g+=zone(11.6,18.5,1.55,4.5,'zo','Kitchen, dining +1.55','2.7 m ceiling')}
- g+=zone(5,18.5,up[0],up[1],'zo','Owner floor 2');
- [3,4,5].forEach((n,i)=>{g+=zone(5,18.5,up[i+1]||up[3],i<2?up[i+2]:rf,'zr','Rental floor '+n)});
+ const zone=(p0,p1,e0,e1,c,t,t2)=>{const cx=(X(p0)+X(p1))/2,cy=(Y(e0)+Y(e1))/2;return `<rect class="${c}" x="${X(p0)}" y="${Y(e1)}" width="${X(p1)-X(p0)}" height="${Y(e0)-Y(e1)}"/>`+(t?`<text class="st" x="${cx}" y="${cy+(t2?-4:5)}">${t}</text>`:'')+(t2?`<text class="ss" x="${cx}" y="${cy+13}">${t2}</text>`:'')};
+ if(b){g+=zone(FR,R,.15,3.15,'zs','')+`<text class="st" x="${X((FR+R)/2+1.6)}" y="${Y(2.35)}">Underground floor: garage, stores, water</text>`;g+=zone(FR,R,3.15,6.15,'zo','Owner floor 1','living room over the garage')}
+ else{g+=zone(FR,FR+SPLIT,.65,4.5,'zo','Living +0.65','3.6 m ceiling');g+=zone(FR+SPLIT,R,1.55,4.5,'zo','Kitchen, dining +1.55','2.7 m ceiling')}
+ g+=zone(FR,R,up[0],up[1],'zo','Owner floor 2');
+ [3,4,5].forEach((n,i)=>{g+=zone(FR,R,up[i+1],i<2?up[i+2]:rf,'zr','Rental floor '+n)});
  const sl=(p0,p1,e)=>`<rect class="sk" x="${X(p0)}" y="${Y(e)}" width="${X(p1)-X(p0)}" height="7"/>`;
- if(b)g+=sl(5,18.5,.15)+sl(5,18.5,3.15);
- else{g+=sl(5,11.6,.65)+sl(11.6,18.5,1.55);let d=`M${X(11)} ${Y(.65)}`;for(let i=0;i<5;i++)d+=' h5.76 v-4.32';g+=`<path d="${d}" fill="none" stroke="currentColor" stroke-width="2" style="color:var(--ink)"/>`}
- up.forEach(e=>g+=sl(5,18.5,e));g+=sl(5,18.5,rf);
- const lo=b?.15:.65;
- g+=`<line class="wl" x1="${X(5)}" y1="${Y(rf+1.1)}" x2="${X(5)}" y2="${Y(b?-.45:.25)}"/><line class="wl" x1="${X(18.5)}" y1="${Y(rf+1.1)}" x2="${X(18.5)}" y2="${Y(b?-.45:1.0)}"/>`;
+ if(b)g+=sl(FR,R,.15)+sl(FR,R,3.15);
+ else{g+=sl(FR,FR+SPLIT,.65)+sl(FR+SPLIT,R,1.55);let d=`M${X(FR+SPLIT-.6)} ${Y(.65)}`;for(let i=0;i<5;i++)d+=' h5.76 v-4.32';g+=`<path d="${d}" fill="none" stroke="currentColor" stroke-width="2" style="color:var(--ink)"/>`}
+ up.forEach(e=>g+=sl(FR,R,e));g+=sl(FR,R,rf);
+ g+=`<line class="wl" x1="${X(FR)}" y1="${Y(rf+1.1)}" x2="${X(FR)}" y2="${Y(b?-.45:.25)}"/><line class="wl" x1="${X(R)}" y1="${Y(rf+1.1)}" x2="${X(R)}" y2="${Y(b?-.45:1)}"/>`;
  const fw=(x,e0,e1)=>`<rect class="win" x="${x-3}" y="${Y(e1)}" width="6" height="${Y(e0)-Y(e1)}"/>`;
- (b?[3.15,...up]:up).forEach(e=>g+=fw(X(5),e+.15,e+2.7));if(!b)g+=fw(X(5),.8,4.2);
- if(b)g+=`<rect class="door" x="${X(5)-3}" y="${Y(2.6)}" width="6" height="${Y(.15)-Y(2.6)}"/>`;
- up.forEach(e=>g+=fw(X(18.5),e+.9,e+2.4));g+=b?fw(X(18.5),3.3,5.85)+fw(X(18.5),2.2,2.9):fw(X(18.5),1.6,3.95);
- (b?[3.15,...up]:up).forEach(e=>g+=`<rect class="sk" x="${X(3.7)}" y="${Y(e)}" width="${X(5)-X(3.7)}" height="4"/><line class="rl" x1="${X(3.7)+1}" y1="${Y(e)}" x2="${X(3.7)+1}" y2="${Y(e+1.05)}"/>`);
- g+=`<rect class="dsh" x="${X(5)}" y="${Y(hd)}" width="${X(12.2)-X(5)}" height="${Y(rf)-Y(hd)}"/><text class="ss" x="${(X(5)+X(12.2))/2}" y="${(Y(hd)+Y(rf))/2+5}">stair head, beyond</text><text class="st" x="${(X(12.2)+X(18.5))/2}" y="${Y(rf)-10}">Roof terrace</text>`;
- if(b)g+=`<rect class="deck" x="${X(18.5)}" y="${Y(3.1)}" width="${X(19.8)-X(18.5)}" height="${Y(1.9)-Y(3.1)}"/><line class="og" x1="${X(0)}" y1="${Y(0)}" x2="${X(18.5)}" y2="${Y(1.85)}"/><circle class="drn" cx="${X(18.5)+8}" cy="${Y(-.25)}" r="4"/>`;
- else g+=`<path class="og" fill="none" d="M${X(5)} ${Y(-.6)} H${X(11.6)} V${Y(.3)} H${X(18.5)}"/>`;
- const car=(p,e,a)=>`<g class="car" transform="translate(${X(p)} ${Y(e)}) rotate(${a})"><rect x="0" y="-20" width="101" height="14" rx="4"/><path d="M16 -20 L30 -34 L72 -34 L88 -20 Z"/><circle cx="22" cy="-6" r="7"/><circle cx="80" cy="-6" r="7"/></g>`;
- g+=car(.4,b?0:.04,b?0:-5.71);if(b)g+=car(5.8,.45,0);
+ (b?[3.15,...up]:up).forEach(e=>g+=fw(X(FR),e+.15,e+2.7));if(!b)g+=fw(X(FR),.8,4.2);
+ if(b)g+=`<rect class="door" x="${X(FR)-3}" y="${Y(2.6)}" width="6" height="${Y(.15)-Y(2.6)}"/>`;
+ up.forEach(e=>g+=fw(X(R),e+.9,e+2.4));g+=b?fw(X(R),3.3,5.85)+fw(X(R),2.2,2.9):fw(X(R),1.6,3.95);
+ if(BAL)(b?[3.15,...up]:up).forEach(e=>g+=`<rect class="sk" x="${X(FR-BAL)}" y="${Y(e)}" width="${X(FR)-X(FR-BAL)}" height="4"/><line class="rl" x1="${X(FR-BAL)+1}" y1="${Y(e)}" x2="${X(FR-BAL)+1}" y2="${Y(e+1.05)}"/>`);
+ g+=`<rect class="dsh" x="${X(FR)}" y="${Y(hd)}" width="${X(FR+Zm)-X(FR)}" height="${Y(rf)-Y(hd)}"/><text class="ss" x="${(X(FR)+X(FR+Zm))/2}" y="${(Y(hd)+Y(rf))/2+5}">stair head, beyond</text><text class="st" x="${(X(FR+Zm)+X(R))/2}" y="${Y(rf)-10}">Light well, solar</text>`;
+ if(b)g+=`<rect class="deck" x="${X(R)}" y="${Y(3.1)}" width="${X(19.8)-X(R)}" height="${Y(1.9)-Y(3.1)}"/><line class="og" x1="${X(0)}" y1="${Y(0)}" x2="${X(R)}" y2="${Y(1.85)}"/><circle class="drn" cx="${X(R)+8}" cy="${Y(-.25)}" r="4"/>`;
+ else g+=`<path class="og" fill="none" d="M${X(FR)} ${Y(-.6)} H${X(FR+SPLIT)} V${Y(.3)} H${X(R)}"/>`;
+ if(b)g+=`<g class="car" transform="translate(${X(FR+.6)} ${Y(.45)})"><rect x="0" y="-20" width="101" height="14" rx="4"/><path d="M16 -20 L30 -34 L72 -34 L88 -20 Z"/><circle cx="22" cy="-6" r="7"/><circle cx="80" cy="-6" r="7"/></g>`;
  const L=b?[[.15,'+0.15 garage'],[3.15,'+3.15 floor 1'],[6.15,'+6.15 floor 2'],[9.15,'+9.15 floor 3'],[12.15,'+12.15 floor 4'],[15.15,'+15.15 floor 5'],[18.15,'+18.15 roof']]:[[.65,'+0.65 floor 1'],[4.5,'+4.50 floor 2'],[7.5,'+7.50 floor 3'],[10.5,'+10.50 floor 4'],[13.5,'+13.50 floor 5'],[16.5,'+16.50 roof']];
- L.forEach(([e,t])=>{g+=`<text class="lvl" x="134" y="${Y(e)+4}">${t}</text>`+(e>2?`<line class="lead" x1="138" y1="${Y(e)}" x2="${X(3.7)-4}" y2="${Y(e)}"/>`:'')});
+ L.forEach(([e,t])=>{g+=`<text class="lvl" x="134" y="${Y(e)+4}">${t}</text>`+(e>2?`<line class="lead" x1="138" y1="${Y(e)}" x2="${X(FR-BAL)-4}" y2="${Y(e)}"/>`:'')});
  g+=`<text class="ss" x="${X(-2)}" y="${Y(0)-48}">Street</text><text class="ss" x="${X(21.1)}" y="${Y(2)-12}">Garden</text>`;
  g+=`<text class="et" x="144" y="604">Ground rises 2 m over 20 m (10%)</text>`;
- g+=b?`<text class="et" x="${X(22)-4}" y="588" text-anchor="end">Waterproofed walls, drain behind</text>`:`<text class="et" x="${X(11.75)}" y="588" text-anchor="middle">Stepped footings follow the slope</text>`;
+ g+=b?`<text class="et" x="${X(22)-4}" y="588" text-anchor="end">Waterproofed walls, drain behind</text>`:`<text class="et" x="${X((FR+R)/2)}" y="588" text-anchor="middle">Stepped footings follow the slope</text>`;
  $('#sec').innerHTML=g;
- $('#secc').textContent=b?'Long section through the flats, looking toward the party wall. The dashed white line is the original ground; everything under it at the front is dug out for the garage.':'Long section through the flats, looking toward the party wall. The dashed white line shows the footings stepping up with the slope.'}
+ $('#secc').textContent=(b?'Long section through the flats, looking toward a party wall. The dashed white line is the original ground; everything under it at the front is dug out for the garage.':'Long section through the flats, looking toward a party wall. The dashed white line shows the footings stepping up with the slope.')+' Drawn at '+fmt(W*D)+' m².'}
 
-const RT=[['st',300],['b1',400],['b1s',450],['b2',550],['b3',750],['ph',950]];
+const CD=[
+ ['a',[['b1',3],['b2',3]],[6,6,6],'the most flats and the broadest market: singles, couples and small families.','the most kitchens and bathrooms to fit out, and more tenants to manage.'],
+ ['b',[['b3',3]],[3,3,6],'fewest tenants and least management; families tend to stay for years.','one empty flat loses a third of the income; usually less rent per m².'],
+ ['c',[['b1',2],['b2',2],['ph',1]],[5,5,6],'three kinds of tenant spread the risk, and the roof terrace earns the penthouse a premium.','the roof terrace is no longer shared with the other tenants.']];
+function cards(){const sz={};for(const o of ['a','b','c'])for(const u of units(sc1(OPT[o].f[5])))sz[u.u]=u.a;
+ $('#optp').textContent=`All three put about ${fmt(rentA())} m² up for rent at a ${fmt(W*D)} m² footprint. They differ in how many tenants share it, and how many kitchens and bathrooms you pay to fit out. The owner's home and the shared stair are the same in all of them.`;
+ $('#cards').innerHTML=CD.map(([k,mix,[n,kt,bt],pro,con])=>`<button class="card" data-o="${k}" id="c-${k}" aria-pressed="${k===st.o}"><h3>${OPT[k].n}${k==='c'?' <span class="tag">My pick</span>':''}</h3><div class="chips">${mix.map(([u,c])=>`<span style="background:${T[u][1]}">${u==='ph'?'penthouse, '+fmt(sz[u])+' m² + terrace':c+' × '+T[u][0]+', '+fmt(sz[u])+' m²'}</span>`).join('')}</div><div class="stats"><div><b>${n}</b><span>flats</span></div><div><b>${kt}</b><span>kitchens</span></div><div><b>${bt}</b><span>bathrooms</span></div></div><p class="pc"><b>For:</b> ${pro}</p><p class="pc"><b>Against:</b> ${con}</p></button>`).join('')}
+
+const RT=[['b1',450],['b2',600],['b3',850],['ph',1050]];
 const rent={};RT.forEach(([k,v])=>rent[k]=v);
-try{const s=JSON.parse(localStorage.getItem('house-rent')||'{}');for(const k in s)if(k in rent&&isFinite(+s[k]))rent[k]=+s[k]}catch(e){}
-$('#rents').innerHTML=RT.map(([k])=>`<label for="r-${k}">${T[k][0]}<input id="r-${k}" data-k="${k}" type="number" min="0" step="10" inputmode="numeric" value="${rent[k]}"></label>`).join('');
-function bars(){const rows=Object.entries(OPT).map(([k,o])=>{let m=0,n=0,a=0;for(const f of [3,4,5])for(const u of units(o.f[f])){m+=rent[u.u]||0;n++;a+=u.a}return{k,o,m,n,a}});const mx=Math.max(1,...rows.map(r=>r.m));
+try{const s=JSON.parse(localStorage.getItem('house-rent2')||'{}');for(const k in s)if(k in rent&&isFinite(+s[k]))rent[k]=+s[k]}catch(e){}
+$('#rents').innerHTML=RT.map(([k])=>`<label for="r-${k}">${T[k][0]}<input id="r-${k}" data-k2="${k}" type="number" min="0" step="10" inputmode="numeric" value="${rent[k]}"></label>`).join('');
+function bars(){const rows=Object.entries(OPT).map(([k,o])=>{let m=0,n=0,a=0;for(const f of [3,4,5])for(const u of units(sc1(o.f[f]))){m+=rent[u.u]||0;n++;a+=u.a}return{o,m,n,a}});const mx=Math.max(1,...rows.map(r=>r.m));
  $('#bars').innerHTML=rows.map(r=>`<div class="br"><div class="bl"><b>${r.o.n}</b><span>${fmt(r.m)} a month · ${fmt(r.m*12)} a year</span></div><div class="bt"><i class="${r.m===mx?'top':''}" style="width:${(r.m/mx*100).toFixed(1)}%"></i></div><div class="small">${r.n} flats · ${(r.m/r.a).toFixed(1)} per m²</div></div>`).join('')}
-$('#rents').addEventListener('input',e=>{const k=e.target.dataset.k;if(!k)return;rent[k]=Math.max(0,+e.target.value||0);try{localStorage.setItem('house-rent',JSON.stringify(rent))}catch(x){}bars()});
+$('#rents').addEventListener('input',e=>{const k=e.target.dataset.k2;if(!k)return;rent[k]=Math.max(0,+e.target.value||0);try{localStorage.setItem('house-rent2',JSON.stringify(rent))}catch(x){}bars()});
 
 let R3=null;
 function sync(){
  $$('[data-o]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.o===st.o));
  $$('[data-m]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.m===st.mode));
  $$('[data-b]').forEach(x=>x.setAttribute('aria-pressed',(x.dataset.b==='1')===st.b));
+ $$('[data-k]').forEach(x=>x.setAttribute('aria-pressed',+x.dataset.k===st.k));
  floorBtns();plan()}
+function all(){dims();kf();cards();bars();sync();sec()}
 function setOpt(k){st.o=k;save();sync();R3&&R3.rebuild(false)}
 function setFloor(f){st.f=f;sync();R3&&R3.fade()}
 function setMode(m){st.mode=m;sync();R3&&R3.mode()}
-function setB(b){if(st.b===b)return;st.b=b;if(!b&&st.f===0)st.f=1;save();sync();sec();R3&&R3.rebuild(true)}
-document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;if(t.dataset.o)setOpt(t.dataset.o);else if(t.dataset.m)setMode(t.dataset.m);else if(t.dataset.b)setB(t.dataset.b==='1');else if(t.dataset.f)setFloor(+t.dataset.f);else if(t.id==='reset'&&R3)R3.aim(false)});
+function setB(b){if(st.b===b)return;st.b=b;if(!b&&st.f===0)st.f=1;save();all();R3&&R3.rebuild(true)}
+function setK(k){if(st.k===k)return;st.k=k;save();all();R3&&R3.rebuild(true)}
+document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;if(t.dataset.o)setOpt(t.dataset.o);else if(t.dataset.m)setMode(t.dataset.m);else if(t.dataset.b)setB(t.dataset.b==='1');else if(t.dataset.k)setK(+t.dataset.k);else if(t.dataset.f)setFloor(+t.dataset.f);else if(t.id==='reset'&&R3)R3.aim(false)});
 
-sync();sec();bars();
+all();
 
 function init3d(){
  const cv=$('#cv'),box=$('#view');
  const ren=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true});
  ren.setPixelRatio(Math.min(devicePixelRatio||1,2));ren.shadowMap.enabled=true;ren.shadowMap.type=THREE.PCFSoftShadowMap;
  const sc=new THREE.Scene(),cam=new THREE.PerspectiveCamera(36,1,.5,500);
- const ctl=new THREE.OrbitControls(cam,cv);ctl.enableDamping=true;ctl.dampingFactor=.08;ctl.maxPolarAngle=Math.PI*.495;ctl.minDistance=8;ctl.maxDistance=130;
+ const ctl=new THREE.OrbitControls(cam,cv);ctl.enableDamping=true;ctl.dampingFactor=.08;ctl.maxPolarAngle=Math.PI*.495;ctl.minDistance=8;ctl.maxDistance=140;
  const hemi=new THREE.HemisphereLight(0xffffff,0x8f8572,.75);sc.add(hemi);
  const sun=new THREE.DirectionalLight(0xffffff,.8);sun.position.set(-20,38,26);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);
  Object.assign(sun.shadow.camera,{left:-34,right:34,top:34,bottom:-34,near:1,far:130});sun.shadow.camera.updateProjectionMatrix();sun.shadow.bias=-.0006;
- sun.target.position.set(5,6,-11);sc.add(sun,sun.target);
+ sun.target.position.set(5,6,-10);sc.add(sun,sun.target);
  const M=(c,o)=>new THREE.MeshStandardMaterial(Object.assign({color:c,roughness:.85},o||{}));
  const DS={side:THREE.DoubleSide,polygonOffset:true,polygonOffsetFactor:-1,polygonOffsetUnits:-1};
  const gm={gnd:M(0xdcd6c8,{side:THREE.DoubleSide}),road:M(0x7d7f80,DS),walk:M(0xcfcac0,DS),pave:M(0xbdb4a3,DS),grass:M(0x8fab66,DS),line:M(0xffffff,DS)};
- const mPl=M(0xf3f1ec),mTw=M(0x33383b,{roughness:.7}),mGl=M(0x2a3d4a,{roughness:.12,metalness:.4}),mBand=M(0xd6d1c7),mTim=M(0xa8743f,{roughness:.7}),mSt=M(0x8f877a),mCon=M(0xb3aea4),mRail=M(0xbfd6e2,{transparent:true,opacity:.35,roughness:.1}),mMet=M(0x30353a,{roughness:.5,metalness:.5}),mDoor=M(0x4a4f53,{roughness:.6,metalness:.3}),mTank=M(0x2e4a66),mSol=M(0x1c2a44,{roughness:.25,metalness:.5}),mLeaf=M(0x6f9a4f),mDeck=M(0xc2a985),mGhost=M(0xffffff,{transparent:true,opacity:.45,depthWrite:false}),mCar=M(0x8b99a5,{roughness:.4,metalness:.3}),mTyre=M(0x1e2124);
+ const mPl=M(0xf3f1ec),mTw=M(0x33383b,{roughness:.7}),mGl=M(0x2a3d4a,{roughness:.12,metalness:.4}),mBand=M(0xd6d1c7),mTim=M(0xa8743f,{roughness:.7}),mSt=M(0x8f877a),mCon=M(0xb3aea4,{side:THREE.DoubleSide}),mRail=M(0xbfd6e2,{transparent:true,opacity:.35,roughness:.1}),mMet=M(0x30353a,{roughness:.5,metalness:.5}),mDoor=M(0x4a4f53,{roughness:.6,metalness:.3}),mTank=M(0x2e4a66),mSol=M(0x1c2a44,{roughness:.25,metalness:.5}),mLeaf=M(0x6f9a4f),mDeck=M(0xc2a985),mGhost=M(0xffffff,{transparent:true,opacity:.45,depthWrite:false}),mCar=M(0x8b99a5,{roughness:.4,metalness:.3}),mTyre=M(0x1e2124);
+ const bxp=(x0,x1,y0,y1,p0,p1,m,g)=>{const me=new THREE.Mesh(new THREE.BoxGeometry(x1-x0,y1-y0,Math.abs(p1-p0)),m);me.position.set((x0+x1)/2,(y0+y1)/2,-(p0+p1)/2);me.castShadow=me.receiveShadow=true;g.add(me);return me};
  const Z=zl=>-(FR+zl);
- const bx=(x0,x1,y0,y1,z0,z1,m,g)=>{const me=new THREE.Mesh(new THREE.BoxGeometry(x1-x0,y1-y0,z1-z0),m);me.position.set((x0+x1)/2,(y0+y1)/2,Z((z0+z1)/2));me.castShadow=me.receiveShadow=true;g.add(me);return me};
+ const bx=(x0,x1,y0,y1,z0,z1,m,g)=>bxp(x0,x1,y0,y1,FR+z0,FR+z1,m,g);
  const cyl=(r,h,x,y,zl,m,g,seg)=>{const me=new THREE.Mesh(new THREE.CylinderGeometry(r,r,h,seg||20),m);me.position.set(x,y,Z(zl));me.castShadow=true;g.add(me);return me};
  const sph=(r,x,y,zl,m,g)=>{const me=new THREE.Mesh(new THREE.SphereGeometry(r,18,12),m);me.position.set(x,y,Z(zl));me.castShadow=true;g.add(me);return me};
  const gy=p=>p<=0?0:p>=20?2:p*.1;
@@ -402,79 +397,79 @@ function init3d(){
  const clear=g=>{while(g.children.length){const c=g.children[0];g.remove(c);c.traverse(o=>{if(o.geometry)o.geometry.dispose();if(o.material&&o.material.map)o.material.map.dispose()})}};
  const edges=(me,g,o)=>{const l=new THREE.LineSegments(new THREE.EdgesGeometry(me.geometry),new THREE.LineBasicMaterial({color:0x1d2124,transparent:true,opacity:o}));l.position.copy(me.position);l.rotation.copy(me.rotation);g.add(l);return l};
 
- // fixed surroundings
  const site=new THREE.Group();sc.add(site);
  gq(-40,50,-30,0,gm.gnd,site);gq(-40,0,0,20,gm.gnd,site);gq(10,50,0,20,gm.gnd,site);gq(-40,50,20,60,gm.gnd,site);
  gq(-40,50,-9,-1.6,gm.road,site,.02);gq(-40,50,-1.6,0,gm.walk,site,.08);
  for(let x=-38;x<48;x+=4)gq(x,x+2,-5.4,-5.2,gm.line,site,.035);
- {const pts=[[0,0],[10,0],[10,20],[0,20]].map(([x,p])=>new THREE.Vector3(x,gy(p)+.07,-p));const ln=new THREE.LineLoop(new THREE.BufferGeometry().setFromPoints(pts),new THREE.LineBasicMaterial({color:0xd9734e}));site.add(ln)}
- {const n1=bx(-9.5,-.03,.2,10.6,-1,12,mGhost,site);edges(n1,site,.25);n1.castShadow=false;const n2=bx(10.6,19,.2,7.4,-1.5,10,mGhost,site);edges(n2,site,.25);n2.castShadow=false}
- cyl(.13,2.4,9.5,gy(1.2)+1.2,-3.8,mTim,site,10);sph(1.2,9.5,gy(1.2)+3.1,-3.8,mLeaf,site);
- cyl(.1,1.6,1,gy(19.3)+.8,14.3,mTim,site,10);sph(.85,1,gy(19.3)+2.1,14.3,mLeaf,site);
-
- const lot=new THREE.Group(),ext=new THREE.Group(),exp=new THREE.Group();sc.add(lot,ext,exp);
- function buildLot(){clear(lot);const b=st.b;
-  gq(9,10,0,18.5,gm.pave,lot,.02);gq(0,10,18.5,20,gm.grass,lot,.02);
-  if(b){gq(0,9,0,5,gm.pave,lot,.03,0);gq(0,9,5,18.5,gm.gnd,lot,0,.1);
-   quad([[9,.1,-5],[9,.1,-18.5],[9,gy(18.5),-18.5],[9,gy(5),-5]],mCon,lot);quad([[0,.1,-5],[0,.1,-18.5],[0,gy(18.5),-18.5],[0,gy(5),-5]],mCon,lot);quad([[0,.1,-18.5],[9,.1,-18.5],[9,1.85,-18.5],[0,1.85,-18.5]],mCon,lot);
-   bx(8.95,9.1,0,.55,-5,0,mCon,lot);bx(-.1,.05,0,.55,-5,0,mCon,lot)}
-  else{gq(0,9,0,5,gm.pave,lot,.02);gq(0,9,5,18.5,gm.gnd,lot)}
-  const car=new THREE.Group();car.position.set(6.2,b?.03:gy(2.6)+.02,-2.6);car.rotation.x=b?0:.0997;
+ {const pts=[[0,0],[10,0],[10,20],[0,20]].map(([x,p])=>new THREE.Vector3(x,gy(p)+.07,-p));site.add(new THREE.LineLoop(new THREE.BufferGeometry().setFromPoints(pts),new THREE.LineBasicMaterial({color:0xd9734e})))}
+ {const n1=bxp(-9.5,-.03,.2,10.6,3,17,mGhost,site);n1.castShadow=false;edges(n1,site,.25);const n2=bxp(10.03,19,.2,7.4,3.5,15.5,mGhost,site);n2.castShadow=false;edges(n2,site,.25)}
+ {const t=new THREE.Mesh(new THREE.CylinderGeometry(.1,.1,1.6,10),mTim);t.position.set(1,gy(19.3)+.8,-19.3);site.add(t);const c=new THREE.Mesh(new THREE.SphereGeometry(.8,18,12),mLeaf);c.position.set(1,gy(19.3)+2,-19.3);c.castShadow=true;site.add(c)}
+ {const car=new THREE.Group();car.position.set(5,.02,3.4);car.rotation.y=Math.PI/2;
   const cb=(w,h,d,y,z,m)=>{const me=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m);me.position.set(0,y,z);me.castShadow=true;car.add(me)};
   cb(1.8,.62,4.3,.5,0,mCar);cb(1.6,.52,2.3,1.07,-.2,mGl);
   for(const [x,z] of [[-.86,1.4],[.86,1.4],[-.86,-1.4],[.86,-1.4]]){const wh=new THREE.Mesh(new THREE.CylinderGeometry(.33,.33,.22,16),mTyre);wh.rotation.z=Math.PI/2;wh.position.set(x,.33,z);car.add(wh)}
-  lot.add(car)}
+  site.add(car)}
 
- function buildExt(){clear(ext);const b=st.b,up=b?[6.15,9.15,12.15,15.15]:[4.5,7.5,10.5,13.5],rf=b?18.15:16.5,hd=rf+2.8,base=b?.15:.65,e=(x0,x1,y0,y1,z0,z1,m)=>bx(x0,x1,y0,y1,z0,z1,m,ext);
-  e(0,2.6,base,hd,0,7.2,mTw);e(.45,2.15,base,hd-.4,-.04,0,mGl);
-  for(let i=0;i<5;i++){const x=.45+i*.425;e(x-.03,x+.03,base,hd-.4,-.3,-.04,mTim)}
-  e(-.15,2.6,base+2.65,base+2.8,-1.1,0,mTim);
-  if(b){e(2.6,9,.15,3.15,0,7.2,mCon);e(0,9,.15,3.15,7.2,D,mCon);e(3,8.6,.15,2.6,-.05,0,mDoor);for(let y=.45;y<2.6;y+=.35)e(3,8.6,y-.02,y+.02,-.08,-.05,mMet);
-   e(2.6,9,3.15,up[0],0,7.2,mPl);e(0,9,3.15,up[0],7.2,D,mPl);e(4.6,9,1.85,3.1,D,D+1.3,mDeck);e(4.6,5.6,1.85,2.5,D+1.3,D+1.45,mDeck);e(.6,4,2.2,2.9,D,D+.05,mGl)}
-  else{e(2.6,9,.2,.65,0,SPLIT,mSt);e(0,2.6,.2,.65,0,7.2,mSt);e(0,9,1,1.55,7.2,D,mSt);e(2.6,9,.65,up[0],0,7.2,mPl);e(0,9,1.55,up[0],7.2,D,mPl);e(3.2,4.8,.3,.48,-1,0,mSt);e(3.2,4.8,.48,.65,-.5,0,mSt)}
-  e(2.6,9,up[0],rf,0,7.2,mPl);e(0,9,up[0],rf,7.2,D,mPl);
-  for(const y of [...(b?[3.15]:[]),...up,rf]){e(9,9.06,y-.25,y+.02,0,D,mBand);e(0,9.06,y-.25,y+.02,D,D+.06,mBand)}
-  const fg=(y0,y1)=>{e(3,8.6,y0,y1,-.05,0,mGl);for(const x of [4.4,5.8,7.2])e(x-.04,x+.04,y0,y1,-.1,-.05,mMet)};
+ const lot=new THREE.Group(),ext=new THREE.Group(),exp=new THREE.Group();sc.add(lot,ext,exp);
+ function buildLot(){clear(lot);
+  gq(0,10,18.5,20,gm.grass,lot,.02);
+  if(st.b){gq(0,10,0,FR,gm.pave,lot,.03,0);gq(0,10,FR,18.5,gm.gnd,lot,0,.1);
+   for(const x of [0,10])quad([[x,.1,-FR],[x,.1,-18.5],[x,gy(18.5),-18.5],[x,gy(FR),-FR]],mCon,lot);
+   quad([[0,.1,-18.5],[10,.1,-18.5],[10,1.85,-18.5],[0,1.85,-18.5]],mCon,lot)}
+  else{gq(0,10,0,FR,gm.pave,lot,.02);gq(0,10,FR,18.5,gm.gnd,lot)}}
+
+ function buildExt(){clear(ext);const b=st.b,up=b?[6.15,9.15,12.15,15.15]:[4.5,7.5,10.5,13.5],rf=b?18.15:16.5,hd=rf+2.8,base=b?.15:.65,f1r=b?3.15:1.55,e=(x0,x1,y0,y1,z0,z1,m)=>bx(x0,x1,y0,y1,z0,z1,m,ext);
+  const vol=(yf,yr,y1)=>{e(2.6,10,yf,y1,0,Zm,mPl);e(0,7.4,yr,y1,Zm,Zr,mPl);e(0,10,yr,y1,Zr,D,mPl)};
+  e(0,2.6,base,hd,0,Zm,mTw);e(.45,2.15,base,hd-.4,-.04,0,mGl);
+  for(let i=0;i<5;i++){const x=.45+i*.425;e(x-.03,x+.03,base,hd-.4,-Math.min(.3,FR),-.04,mTim)}
+  e(-.15,2.6,base+2.65,base+2.8,-Math.min(1.1,FR),0,mTim);
+  if(b){e(2.6,10,.15,3.15,0,Zm,mCon);e(0,10,.15,3.15,Zm,D,mCon);e(3,9.6,.15,2.6,-.05,0,mDoor);for(let y=.45;y<2.6;y+=.35)e(3,9.6,y-.02,y+.02,-.08,-.05,mMet);
+   vol(3.15,3.15,up[0]);e(4.6,10,1.85,3.1,D,D+1.3,mDeck);e(4.6,5.6,1.85,2.5,D+1.3,D+1.45,mDeck);e(.6,4,2.2,2.9,D,D+.05,mGl)}
+  else{e(0,10,1,1.55,Zm,D,mSt);e(2.6,10,.2,.65,0,Zm,mSt);vol(.65,1.55,up[0]);const s=Math.min(1,FR);e(3.2,4.8,0,.45,-s,0,mSt);e(3.2,4.8,0,.65,-s/2,0,mSt)}
+  vol(up[0],up[0],rf);
+  e(9.88,10,f1r,rf+1.1,Zm,Zr,mPl);e(7.4,10,f1r-.1,f1r,Zm,Zr,mDeck);sph(.55,8.7,f1r+.55,(Zm+Zr)/2,mLeaf,ext);
+  for(const y of [f1r,...up]){e(7.6,9.8,y+.9,y+2.4,Zm,Zm+.05,mGl);e(7.35,7.4,y+.9,y+2.4,Zm+.4,Zr-.4,mGl);e(7.6,9.8,y+.9,y+2.4,Zr-.05,Zr,mGl)}
+  for(const y of [...(b?[3.15]:[]),...up,rf])e(0,10,y-.25,y+.02,D,D+.06,mBand);
+  const fg=(y0,y1)=>{e(3,9.6,y0,y1,-.05,0,mGl);for(const x of [4.6,6.2,7.8])e(x-.04,x+.04,y0,y1,-.1,-.05,mMet)};
   if(b)fg(3.3,5.85);else fg(.8,4.2);up.forEach(y=>fg(y+.15,y+2.7));
-  for(const y of b?[3.15,...up]:up){e(2.6,9,y-.06,y+.04,-1.3,0,mBand);e(2.6,9,y-.24,y-.06,-1.3,0,mTim);e(2.6,9,y+.04,y+1.05,-1.3,-1.26,mRail);e(8.96,9,y+.04,y+1.05,-1.3,0,mRail);e(2.6,9,y+1.05,y+1.1,-1.33,-1.23,mMet)}
-  const sw=(zc,y0,y1)=>e(9,9.05,y0,y1,zc-.7,zc+.7,mGl);
-  if(b)[1.8,5.5,8.6,11.8].forEach(z=>sw(z,4.05,5.55));else{sw(1.8,1.2,4);sw(4.4,1.2,4);sw(8.6,2.5,3.8);sw(11.8,2.1,4)}
-  up.forEach(y=>[1.8,5.5,8.4,11.6].forEach(z=>sw(z,y+.9,y+2.4)));
+  if(BAL)for(const y of b?[3.15,...up]:up){e(2.6,10,y-.06,y+.04,-BAL,0,mBand);e(2.6,10,y-.24,y-.06,-BAL,0,mTim);e(2.6,10,y+.04,y+1.05,-BAL,-BAL+.04,mRail);e(9.96,10,y+.04,y+1.05,-BAL,0,mRail);e(2.6,10,y+1.05,y+1.1,-BAL-.03,-BAL+.07,mMet)}
+  else for(const y of up)e(2.6,10,y-.25,y+.02,-.06,0,mBand);
   const rw=(x0,x1,y0,y1)=>e(x0,x1,y0,y1,D,D+.05,mGl);
-  if(b){rw(1,3.4,4.05,5.55);rw(5.2,8.6,3.3,5.85)}else{rw(1,3.4,2.4,3.9);rw(5.2,8.6,1.6,3.95)}
-  up.forEach(y=>{rw(.9,2.7,y+.9,y+2.4);rw(4,5.6,y+.9,y+2.4);rw(6.6,8.4,y+.9,y+2.4)});
-  e(2.6,9,rf,rf+1.1,0,.2,mPl);e(8.8,9,rf,rf+1.1,0,D,mPl);e(0,9,rf,rf+1.1,D-.2,D,mPl);e(0,.2,rf,rf+1.1,7.2,D,mPl);
-  e(2.8,8.8,rf,rf+.06,.2,9,mDeck);e(2.6,2.64,rf,rf+2.2,5,6.2,mGl);
-  for(const [x,z] of [[3,.6],[8.6,.6],[3,4.8],[8.6,4.8]])e(x-.07,x+.07,rf+.06,rf+2.5,z-.07,z+.07,mTim);
-  e(2.9,8.7,rf+2.4,rf+2.58,.53,.67,mTim);e(2.9,8.7,rf+2.4,rf+2.58,4.73,4.87,mTim);
-  for(let x=3.1;x<8.6;x+=.4)e(x-.04,x+.04,rf+2.58,rf+2.7,.3,5.1,mTim);
-  e(3,8.6,rf+.06,rf+.5,8.3,8.8,mSt);for(let x=3.5;x<8.4;x+=1.1)sph(.38,x,rf+.75,8.55,mLeaf,ext);
-  cyl(.65,1.8,1.3,rf+.9,7.95,mTank,ext);cyl(.65,1.8,1.3,rf+.9,9.45,mTank,ext);
-  for(const zc of [9.9,11.2,12.5]){const p=new THREE.Mesh(new THREE.BoxGeometry(5.6,.05,1.1),mSol);p.position.set(5.8,rf+.55,Z(zc));p.rotation.x=-.35;p.castShadow=true;ext.add(p)}
+  if(b){rw(.8,3.6,4.05,5.55);rw(5.2,9.4,3.3,5.85)}else{rw(.8,3.6,2.4,3.9);rw(5.2,9.4,1.6,3.95)}
+  up.forEach(y=>{rw(.8,3,y+.9,y+2.4);rw(3.8,5.8,y+.9,y+2.4);rw(6.8,9.2,y+.9,y+2.4)});
+  e(2.6,10,rf,rf+1.1,0,.2,mPl);e(9.8,10,rf,rf+1.1,0,D,mPl);e(0,10,rf,rf+1.1,D-.2,D,mPl);e(0,.2,rf,rf+1.1,Zm,D,mPl);
+  e(7.4,9.8,rf,rf+1.05,Zm-.04,Zm,mRail);e(7.36,7.4,rf,rf+1.05,Zm,Zr,mRail);e(7.4,9.8,rf,rf+1.05,Zr,Zr+.04,mRail);
+  e(2.8,9.8,rf,rf+.06,.2,Zm-.05,mDeck);e(2.6,2.64,rf,rf+2.2,Zm-2.2,Zm-1,mGl);
+  for(const [x,z] of [[3,.6],[9.6,.6],[3,4.8],[9.6,4.8]])e(x-.07,x+.07,rf+.06,rf+2.5,z-.07,z+.07,mTim);
+  e(2.9,9.7,rf+2.4,rf+2.58,.53,.67,mTim);e(2.9,9.7,rf+2.4,rf+2.58,4.73,4.87,mTim);
+  for(let x=3.1;x<9.6;x+=.4)e(x-.04,x+.04,rf+2.58,rf+2.7,.3,5.1,mTim);
+  e(3,7.2,rf+.06,rf+.5,Zm-.65,Zm-.15,mSt);for(let x=3.5;x<7;x+=1.1)sph(.38,x,rf+.75,Zm-.4,mLeaf,ext);
+  cyl(.65,1.8,1.3,rf+.9,Zm+.8,mTank,ext);cyl(.65,1.8,1.3,rf+.9,Zm+2.3,mTank,ext);
+  for(let zc=Zr+.8;zc<D-.6;zc+=1.3){const p=new THREE.Mesh(new THREE.BoxGeometry(8.6,.05,1.05),mSol);p.position.set(5,rf+.55,Z(zc));p.rotation.x=-.35;p.castShadow=true;ext.add(p)}
  }
 
  function label(txt,col){const c=document.createElement('canvas'),x=c.getContext('2d'),fs=40,font=`600 ${fs}px Inter, system-ui, sans-serif`;x.font=font;const tw=x.measureText(txt).width;c.width=Math.ceil(tw+fs*1.7);c.height=Math.ceil(fs*1.7);x.font=font;
   const r=c.height/2;x.fillStyle='rgba(255,255,255,.94)';x.beginPath();x.moveTo(r,0);x.lineTo(c.width-r,0);x.arc(c.width-r,r,r,-Math.PI/2,Math.PI/2);x.lineTo(r,c.height);x.arc(r,r,r,Math.PI/2,Math.PI*1.5);x.fill();
   x.fillStyle=col;x.beginPath();x.arc(fs*.7,r,fs*.26,0,Math.PI*2);x.fill();x.fillStyle='#17191a';x.textBaseline='middle';x.fillText(txt,fs*1.15,r+2);
-  const tx=new THREE.CanvasTexture(c);tx.anisotropy=4;const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:tx,depthTest:false,transparent:true}));const hh=.66;sp.scale.set(hh*c.width/c.height,hh,1);sp.renderOrder=20;return sp}
+  const tx=new THREE.CanvasTexture(c);tx.anisotropy=4;const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:tx,depthTest:false,transparent:true}));const hh=.7;sp.scale.set(hh*c.width/c.height,hh,1);sp.renderOrder=20;return sp}
 
  const FG={};let ex=0;
  const idx=f=>f-(st.b?0:1);
  function buildExp(){clear(exp);for(const k in FG)delete FG[k];
   for(const f of floors()){const g=new THREE.Group();FG[f]=g;exp.add(g);const rs=roomsOf(f);
-   for(const r of rs){const y=lv(f,r),ht=r.u==='roof'?.15:r.u==='core'?1.6:.95,i=.07;
-    const s=bx(r.x0,r.x1,y-.22,y,r.z0,r.z1,M(0xd8d4cc,{transparent:true}),g);s.userData.f=f;
-    const m=bx(r.x0+i,r.x1-i,y,y+ht,r.z0+i,r.z1-i,M(T[r.u][1],{transparent:true,roughness:.7}),g);m.userData.f=f;edges(m,g,.35)}
-   const lab=(txt,col,rr)=>{let a=0,cx=0,cz=0,ym=0;for(const r of rr){const q=ar(r);a+=q;cx+=q*(r.x0+r.x1)/2;cz+=q*(r.z0+r.z1)/2;ym=Math.max(ym,lv(f,r))}const sp=label(txt,col);sp.position.set(cx/a,ym+1.9,Z(cz/a));g.add(sp)};
+   for(const r of rs){const y=lv(f,r),i=.07,void_=r.u==='lw'&&f>=2;const ht=void_?.04:r.u==='roof'?.15:r.u==='lw'?.2:r.u==='core'?1.6:.95;
+    if(!void_){const s=bx(r.x0,r.x1,y-.22,y,r.z0-FR*0,r.z1,M(0xd8d4cc,{transparent:true}),g);s.userData.f=f}
+    const m=bx(r.x0+i,r.x1-i,y,y+ht,r.z0+i,r.z1-i,M(T[r.u][1],{transparent:true,roughness:.7}),g);m.userData.f=f;if(!void_)edges(m,g,.35)}
+   const lab=(txt,col,rr)=>{if(!rr.length)return;let a=0,cx=0,cz=0,ym=0;for(const r of rr){const q=ar(r);a+=q;cx+=q*(r.x0+r.x1)/2;cz+=q*(r.z0+r.z1)/2;ym=Math.max(ym,lv(f,r))}const sp=label(txt,col);sp.position.set(cx/a,ym+1.9,Z(cz/a));g.add(sp)};
    if(f===0)lab('Garage + services',T.svc[1],rs.filter(r=>r.u==='svc'));
-   else if(f===6)lab(st.o==='c'?'Penthouse roof terrace':'Shared roof terrace',T.roof[1],rs.filter(r=>r.u==='roof'));
+   else if(f===6)lab(st.o==='c'?'Penthouse roof terrace':'Shared roof terrace',T.roof[1],rs.filter(r=>r.u==='roof'&&/terrace/.test(r.n)));
    else if(f<3)lab('Owner home · floor '+f,T.own[1],rs.filter(r=>r.u==='own'));
-   else for(const u of units(rs))lab('Flat '+u.id+' · '+T[u.u][0]+' · '+Math.round(u.a)+' m²',T[u.u][1],u.rs);
+   else for(const u of units(rs))lab('Flat '+u.id+' · '+T[u.u][0]+' · '+fmt(u.a)+' m²',T[u.u][1],u.rs);
    if(f===floors()[0]){const sp=label('Tenant entry',T.core[1]);sp.position.set(1.3,lv(f,null)+2.6,Z(1.5));g.add(sp)}}
   place();fade()}
  function place(){const k=1-(1-ex)**3;for(const f in FG)FG[f].position.y=idx(+f)*2.6*k}
  function fade(){for(const f in FG){const on=+f===st.f;FG[f].traverse(o=>{if(!o.material)return;if(o.isSprite)o.material.opacity=on?1:.45;else if(o.isLineSegments)o.material.opacity=on?.35:.07;else{o.material.opacity=on?1:.2;o.material.depthWrite=on}})}}
- const goal=()=>st.mode==='ext'?{t:[4.5,st.b?9.5:8.5,-11.75],p:[27,st.b?17:15,14]}:{t:[4.5,st.b?17:15,-11.75],p:[34,st.b?28:25,20]};
+ const goal=()=>{const cz=-(FR+D/2);return st.mode==='ext'?{t:[5,st.b?9.5:8.5,cz],p:[27,st.b?17:15,cz+26]}:{t:[5,st.b?17:15,cz],p:[34,st.b?28:25,cz+32]}};
  let tw=null;
  function aim(jump){const g=goal(),t=new THREE.Vector3(...g.t),k=1.3*Math.max(1,1.3/(cam.aspect||1)),p=new THREE.Vector3(...g.p).sub(t).multiplyScalar(k).add(t);tw={t,p};if(jump||RM){cam.position.copy(tw.p);ctl.target.copy(tw.t);tw=null}}
  ctl.addEventListener('start',()=>{tw=null});
@@ -498,7 +493,7 @@ function init3d(){
  loop();$('#msg').remove();
  return{rebuild,fade,mode,aim}}
 
-try{if(window.THREE&&THREE.OrbitControls)R3=init3d();else $('#msg').textContent='The 3D viewer could not load. The plans and section below still work.'}catch(err){$('#msg').textContent='The 3D viewer could not start on this device. The plans and section below still work.'}
+try{if(window.THREE&&THREE.OrbitControls)R3=init3d();else $('#msg').textContent='The 3D viewer could not load. The plans and section below still work.'}catch(err){$('#msg').textContent='The 3D viewer could not start on this device. The plans and section below still work.';console.error(err)}
 }
 </script>
 </body>
